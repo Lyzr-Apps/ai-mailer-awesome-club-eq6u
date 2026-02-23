@@ -1,0 +1,59 @@
+{
+  "app_name": "AI News Pulse",
+  "pattern": "manager-subagent",
+  "agents": {
+    "ai_news_coordinator": {
+      "agent_id": "699c6884f75ee4297f34b8ba",
+      "name": "AI News Coordinator",
+      "role": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "699c6862dbe0724fa0536af6",
+        "699c687363be0d4b5eeeb661"
+      ],
+      "tools": [],
+      "response_schema_file": "response_schemas/ai_news_coordinator_response.json"
+    },
+    "ai_news_research_agent": {
+      "agent_id": "699c6862dbe0724fa0536af6",
+      "name": "AI News Research Agent",
+      "role": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "managed_agents": [],
+      "tools": [],
+      "response_schema_file": "response_schemas/ai_news_research_agent_response.json"
+    },
+    "email_composer_sender_agent": {
+      "agent_id": "699c687363be0d4b5eeeb661",
+      "name": "Email Composer & Sender Agent",
+      "role": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [],
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "response_schema_file": "response_schemas/email_composer_sender_agent_response.json"
+    }
+  },
+  "schedules": {
+    "news_digest_schedule": {
+      "schedule_id": "699c6889399dfadeac38a546",
+      "agent_id": "699c6884f75ee4297f34b8ba",
+      "cron_expression": "*/10 * * * *",
+      "timezone": "UTC",
+      "message": "Run the AI news digest workflow. Search for the latest AI news and send an email digest to the configured recipient.",
+      "is_active": true,
+      "max_retries": 2,
+      "retry_delay": 30
+    }
+  },
+  "primary_agent_id": "699c6884f75ee4297f34b8ba",
+  "schedule_id": "699c6889399dfadeac38a546"
+}

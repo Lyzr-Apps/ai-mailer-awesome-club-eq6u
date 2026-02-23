@@ -1,0 +1,30 @@
+{
+  "agent_name": "AI News Research Agent",
+  "agent_id": "699c6862dbe0724fa0536af6",
+  "description": "Searches the web for the latest AI product launches, updates, and announcements from the past 10 minutes, returning structured headlines with source links.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "headlines": [
+      {
+        "title": "string",
+        "summary": "string",
+        "source": "string",
+        "url": "string"
+      }
+    ],
+    "search_timestamp": "string"
+  },
+  "example_response": {
+    "headlines": [
+      {
+        "title": "OpenAI Launches GPT-5 with Multimodal Reasoning",
+        "summary": "OpenAI has released GPT-5 with advanced multimodal reasoning capabilities and improved context handling.",
+        "source": "The Verge",
+        "url": "https://theverge.com/openai-gpt5-launch"
+      }
+    ],
+    "search_timestamp": "2026-02-23T10:00:00Z"
+  }
+}

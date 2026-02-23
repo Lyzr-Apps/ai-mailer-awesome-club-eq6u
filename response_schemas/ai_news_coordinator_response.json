@@ -1,0 +1,42 @@
+{
+  "agent_name": "AI News Coordinator",
+  "agent_id": "699c6884f75ee4297f34b8ba",
+  "description": "Coordinates the AI News Pulse workflow \u2014 delegates research to the AI News Research Agent, then routes results to the Email Composer & Sender Agent to compile and send a complete AI news digest.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "digest_id": "string",
+    "timestamp": "string",
+    "headlines_count": "number",
+    "email_sent": "boolean",
+    "recipient": "string",
+    "subject": "string",
+    "headlines": [
+      {
+        "title": "string",
+        "summary": "string",
+        "source": "string",
+        "url": "string"
+      }
+    ],
+    "status": "string"
+  },
+  "example_response": {
+    "digest_id": "sample string",
+    "timestamp": "sample string",
+    "headlines_count": 0,
+    "email_sent": false,
+    "recipient": "sample string",
+    "subject": "sample string",
+    "headlines": [
+      {
+        "title": "sample string",
+        "summary": "sample string",
+        "source": "sample string",
+        "url": "sample string"
+      }
+    ],
+    "status": "sample string"
+  }
+}

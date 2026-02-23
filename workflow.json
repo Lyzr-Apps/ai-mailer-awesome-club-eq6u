@@ -1,0 +1,41 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Input / Schedule Trigger",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "coordinator_agent",
+      "type": "Agent",
+      "label": "AI News Coordinator",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "research_agent",
+      "type": "Agent",
+      "label": "AI News Research Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "email_agent",
+      "type": "Agent",
+      "label": "Email Composer & Sender Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Digest Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "coordinator_agent" },
+    { "source": "coordinator_agent", "target": "research_agent" },
+    { "source": "coordinator_agent", "target": "email_agent" },
+    { "source": "research_agent", "target": "output_node" },
+    { "source": "email_agent", "target": "output_node" }
+  ]
+}

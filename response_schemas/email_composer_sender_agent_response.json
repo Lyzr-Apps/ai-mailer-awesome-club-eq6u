@@ -1,0 +1,24 @@
+{
+  "agent_name": "Email Composer & Sender Agent",
+  "agent_id": "699c687363be0d4b5eeeb661",
+  "description": "Formats researched AI news into a concise email digest with brief headlines and links, then sends it to the configured recipient email via Gmail.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "email_sent": "boolean",
+    "recipient": "string",
+    "subject": "string",
+    "body_preview": "string",
+    "sent_at": "string",
+    "status": "string"
+  },
+  "example_response": {
+    "email_sent": true,
+    "recipient": "user@example.com",
+    "subject": "AI News Pulse - 2026-02-23 10:00 UTC",
+    "body_preview": "Here are the latest AI news highlights: 1. OpenAI Launches GPT-5...",
+    "sent_at": "2026-02-23T10:00:30Z",
+    "status": "success"
+  }
+}
